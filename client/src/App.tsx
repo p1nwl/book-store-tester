@@ -208,15 +208,6 @@ const App: React.FC = () => {
         ) : (
           <GalleryView books={books} onOpenBookDetails={openBookModal} />
         )}
-
-        <BookTable
-          books={books}
-          loading={loading}
-          expandedBookId={expandedBookId}
-          hasMore={hasMore}
-          onLoadMore={loadMoreBooks}
-          onToggleBookDetails={toggleBookDetails}
-        />
         <BookModal book={selectedBook} onClose={closeBookModal} />
       </main>
     </div>
