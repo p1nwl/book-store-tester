@@ -1,0 +1,374 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.app {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.app-header h1 {
+  text-align: center;
+}
+
+.app-main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.error-message {
+  color: red;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 20px;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.control-group:last-child {
+  flex: 0 0 auto;
+}
+
+.control-group label {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.control-group select,
+.control-group input[type="text"],
+.control-group input[type="range"],
+.control-group input[type="number"] {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.control-group button {
+  padding: 8px 16px;
+  background-color: #1890ff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.control-group button:hover {
+  background-color: #1367d6;
+}
+
+.book-table-container {
+  overflow-x: auto;
+}
+
+.book-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.book-table th,
+.book-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+
+.book-table th {
+  background-color: #f2f2f2;
+  position: sticky;
+  top: 0;
+}
+
+.book-row {
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.book-row:hover {
+  background-color: #f5f5f5;
+}
+
+.book-row.expanded {
+  background-color: #e6f7ff;
+}
+
+.book-details-row td {
+  padding: 0;
+}
+
+.book-details {
+  padding: 15px;
+  background-color: #f9f9f9;
+  border-top: 1px solid #ddd;
+}
+
+.book-details-header {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.book-cover {
+  width: 100px;
+  height: 150px;
+  object-fit: cover;
+  border: 1px solid #ccc;
+}
+
+.reviews-section h4 {
+  margin-top: 0;
+}
+
+.reviews-list {
+  list-style-type: none;
+  padding: 0;
+}
+
+.review-item {
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.review-text {
+  margin: 0 0 5px 0;
+  font-style: italic;
+}
+
+.review-author {
+  margin: 0;
+  text-align: right;
+  font-weight: bold;
+}
+
+.loading,
+.no-more-data {
+  text-align: center;
+  padding: 10px;
+  color: #666;
+}
+
+.error-message {
+  color: red;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid red;
+  border-radius: 3px;
+  background-color: #ffe6e6;
+}
+
+.gallery-view {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 20px 0;
+}
+
+.gallery-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.gallery-item-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: box-shadow 0.2s, border-color 0.2s;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.gallery-item-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-color: #bbb;
+}
+
+.gallery-item-card.expanded {
+  border-color: #1890ff;
+  box-shadow: 0 4px 12px rgba(24, 144, 255, 0.2);
+}
+
+.gallery-item-cover {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-item-info {
+  padding: 12px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.gallery-item-title {
+  margin: 0 0 8px 0;
+  font-size: 1.1em;
+  line-height: 1.3;
+  display: -webkit-box;
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.gallery-item-author {
+  margin: 0 0 6px 0;
+  font-size: 0.9em;
+  color: #555;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.gallery-item-publisher {
+  margin: 0 0 10px 0;
+  font-size: 0.85em;
+  color: #777;
+  display: -webkit-box;
+  line-clamp: 1;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.gallery-item-stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8em;
+  color: #333;
+  margin-top: auto;
+}
+
+.gallery-item-details {
+  margin-top: 10px;
+  padding: 15px;
+  border: 1px solid #e0e0e0;
+  border-radius: 0 0 8px 8px;
+  background-color: #f9f9f9;
+}
+
+@media (max-width: 768px) {
+  .gallery-view {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery-view {
+    grid-template-columns: 1fr;
+  }
+}
+
+.view-toggle {
+  display: flex;
+  margin-bottom: 20px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  overflow: hidden;
+  width: fit-content;
+}
+
+.view-toggle button {
+  padding: 8px 16px;
+  border: none;
+  background-color: #f5f5f5;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  outline: none;
+}
+
+.view-toggle button:hover {
+  background-color: #e6e6e6;
+}
+
+.view-toggle button.active {
+  background-color: #1890ff;
+  color: white;
+}
+
+.view-toggle button:first-child {
+  border-right: 1px solid #d9d9d9;
+}
+
+.book-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.book-modal-content {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  max-width: 90%;
+  max-height: 90%;
+  overflow-y: auto;
+  position: relative;
+  padding: 20px;
+  width: 600px;
+}
+
+.book-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #999;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.book-modal-close:hover {
+  color: #333;
+}
